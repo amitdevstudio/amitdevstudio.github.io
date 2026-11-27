@@ -26,1304 +26,842 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
   <style>
-    html,
-    body {
-      overflow-x: hidden;
-    }
+    :root {
+            --brand: linear-gradient(40deg, #ffb347, #ff7a00, #ff4500);
+        }
 
-    body {
-      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    }
+        html,
+        body {
+            overflow-x: hidden;
+        }
 
-    .title-font,
-    h1,
-    h2,
-    h3 {
-      font-family: 'Fraunces', ui-serif, Georgia, serif;
-    }
+        body {
+            font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
 
-    .mono {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-    }
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+            letter-spacing: -0.02em;
+        }
 
-    .tab-btn.active {
-      color: #14161C;
-      background-color: #E3A73E;
-      border-color: transparent;
-    }
+        :focus-visible {
+            outline: 2px solid #fb923c;
+            outline-offset: 3px;
+        }
 
-    .skill-card {
-      transition: transform .3s ease, border-color .3s ease, opacity .3s ease;
-    }
+        /* Brand gradient helpers */
+        .brand-bg {
+            background-image: var(--brand);
+        }
 
-    .skill-card.is-hidden {
-      display: none;
-    }
-  </style>
+        .brand-text {
+            background-image: var(--brand);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
 
+        /* Buttons: dark text on the orange gradient keeps contrast above 4.5:1 */
+        .btn-brand {
+            display: inline-block;
+            background-image: var(--brand);
+            color: #0a0a0a;
+            font-weight: 700;
+            border: 2px solid #fb923c;
+            border-radius: 0.5rem;
+            text-align: center;
+            transition: background-color .25s, color .25s, transform .25s;
+        }
+
+        .btn-brand:hover {
+            background-image: none;
+            background-color: #171717;
+            color: #fb923c;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            font-weight: 600;
+            border: 2px solid #9ca3af;
+            border-radius: 0.5rem;
+            text-align: center;
+            transition: border-color .25s, color .25s;
+        }
+
+        .btn-outline:hover {
+            border-color: #fb923c;
+            color: #fb923c;
+        }
+
+        .icon-btn {
+            display: flex;
+            height: 2.5rem;
+            width: 2.5rem;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            border: 2px solid #f97316;
+            color: #f97316;
+            transition: background-color .25s, color .25s;
+        }
+
+        .icon-btn:hover {
+            background-color: #f97316;
+            color: #000;
+        }
+
+        /* Nav links */
+        .nav-link {
+            position: relative;
+            display: inline-block;
+            padding: .75rem 0;
+            transition: color .2s;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: .25rem;
+            height: 2px;
+            width: 0;
+            background: #f97316;
+            transition: width .3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #fb923c;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        @media (min-width: 1024px) {
+            .nav-link {
+                padding: .25rem 0;
+            }
+
+            .nav-link::after {
+                bottom: -.25rem;
+            }
+        }
+
+        /* Cards and form fields */
+        .card {
+            border: 1px solid #262626;
+            background: #0a0a0a;
+            border-radius: 1rem;
+            transition: border-color .3s, transform .3s;
+        }
+
+        .card:hover {
+            border-color: rgba(249, 115, 22, .6);
+        }
+
+        .field {
+            width: 100%;
+            border: 1px solid #262626;
+            background: #0a0a0a;
+            border-radius: .5rem;
+            padding: .75rem 1rem;
+            font-size: .95rem;
+            color: #fff;
+            transition: border-color .2s;
+        }
+
+        .field::placeholder {
+            color: #8a8a8a;
+        }
+
+        .field:focus {
+            border-color: #f97316;
+            outline: none;
+        }
+
+        .field:focus-visible {
+            outline: 2px solid #fb923c;
+            outline-offset: 2px;
+        }
+
+        /* FAQ accordion: grid-rows animation, content made inert when closed */
+        .faq-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows .3s ease;
+        }
+
+        .faq-panel.open {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-panel>div {
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .faq-btn[aria-expanded="true"] .faq-icon {
+            transform: rotate(45deg);
+            color: #fb923c;
+        }
+
+        .faq-icon {
+            transition: transform .3s, color .3s;
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, .75);
+        }
+    </style>
 </head>
 
-<body class="min-h-screen bg-[#14161C] text-white overflow-x-hidden">
-  <header>
-    <nav
-      class="flex justify-around items-center bg-[#14161C]/80 backdrop-blur-md p-6 fixed w-full z-50 border-b border-white/10"
-      data-aos="fade-down">
-      <a href="#home" class="flex items-center font-bold text-2xl md:text-3xl text-white group"
-        aria-label="AmitDevStudio Home">
-        <span class="mr-1.5 text-amber-500 group-hover:rotate-12 transition-transform duration-300 inline-block"><i
-            class="fa-solid fa-code"></i></span>
-        <span>AmitDev</span><span class="bg-clip-text text-transparent bg-amber-400">Studio</span>
-      </a>
+<body class="bg-black text-white overflow-x-hidden">
 
-      <ul class="hidden md:flex space-x-6 lg:space-x-8 text-base lg:text-lg text-white">
-        <li><a href="#home"
-            class="relative py-1 hover:text-amber-400 transition-colors duration-200 after:absolute after:left-0 after:-bottom-1 after:w-0 hover:after:w-full after:h-0.5 after:bg-amber-400 after:transition-all after:duration-300">Home</a>
-        </li>
-        <li><a href="#about"
-            class="relative py-1 hover:text-amber-400 transition-colors duration-200 after:absolute after:left-0 after:-bottom-1 after:w-0 hover:after:w-full after:h-0.5 after:bg-amber-400 after:transition-all after:duration-300">About</a>
-        </li>
-        <li><a href="#skills"
-            class="relative py-1 hover:text-amber-400 transition-colors duration-200 after:absolute after:left-0 after:-bottom-1 after:w-0 hover:after:w-full after:h-0.5 after:bg-amber-400 after:transition-all after:duration-300">Tech
-            Stack</a>
-        </li>
-        <li><a href="#projects"
-            class="relative py-1 hover:text-amber-400 transition-colors duration-200 after:absolute after:left-0 after:-bottom-1 after:w-0 hover:after:w-full after:h-0.5 after:bg-amber-400 after:transition-all after:duration-300">Projects</a>
-        </li>
-        <li><a href="#services"
-            class="relative py-1 hover:text-amber-400 transition-colors duration-200 after:absolute after:left-0 after:-bottom-1 after:w-0 hover:after:w-full after:h-0.5 after:bg-amber-400 after:transition-all after:duration-300">Services</a>
-        </li>
-        <li><a href="#certificates"
-            class="relative py-1 hover:text-amber-400 transition-colors duration-200 after:absolute after:left-0 after:-bottom-1 after:w-0 hover:after:w-full after:h-0.5 after:bg-amber-400 after:transition-all after:duration-300">Certificates</a>
-        </li>
-        <li><a href="#faq"
-            class="relative py-1 hover:text-amber-400 transition-colors duration-200 after:absolute after:left-0 after:-bottom-1 after:w-0 hover:after:w-full after:h-0.5 after:bg-amber-400 after:transition-all after:duration-300">FAQ</a>
-        </li>
-        <li><a href="#contact"
-            class="inline-flex items-center px-4 py-1.5 -mt-4 rounded-full border-2 border-amber-600 bg-amber-600 text-[#14161C] font-medium hover:bg-transparent hover:text-white transition-colors duration-200">Contact</a>
-        </li>
-      </ul>
+    <a href="#main"
+        class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-orange-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-black">Skip
+        to content</a>
 
-      <button id="menu-toggle"
-        class="md:hidden text-white text-2xl focus:outline-none focus:ring-2 focus:ring-amber-500 rounded p-1"
-        aria-label="Open mobile menu" aria-expanded="false">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-    </nav>
+    <!-- HEADER -->
+    <header
+        class="fixed top-0 left-0 z-50 flex w-full items-center justify-between gap-4 border-b border-neutral-900 bg-black/90 px-5 py-3.5 backdrop-blur-md lg:px-12 lg:py-5">
 
-    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40" aria-hidden="true"></div>
+        <a href="#home" class="font-display brand-text whitespace-nowrap text-2xl font-extrabold sm:text-3xl"
+            aria-label="AmitDevStudio home">
+            AmitDevStudio
+        </a>
 
-    <div id="mobile-menu"
-      class="fixed top-0 left-0 h-full w-64 bg-[#14161C] text-white transform -translate-x-full transition-transform duration-300 z-50 p-6 md:hidden border-r border-white/10 shadow-2xl overflow-y-auto"
-      role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title">
-      <div class="flex justify-end mb-6">
-        <button id="menu-close"
-          class="text-white text-2xl focus:outline-none focus:ring-2 focus:ring-amber-500 rounded p-1"
-          aria-label="Close mobile menu">
-          <i class="fa-solid fa-xmark"></i>
+        <nav id="mainNav" aria-label="Main"
+            class="absolute left-0 top-full hidden w-full border-t border-neutral-800 bg-black/95 lg:static lg:block lg:w-auto lg:border-0 lg:bg-transparent">
+            <ul class="flex flex-col gap-1 px-5 pb-5 pt-3 text-base font-medium lg:flex-row lg:gap-8 lg:p-0 xl:gap-10">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Tech Stack</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#certificates" class="nav-link">Certificates</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+                <li class="lg:hidden">
+                    <a href="#contact" class="btn-brand mt-3 block py-2.5">Contact</a>
+                </li>
+            </ul>
+        </nav>
+
+        <a href="#contact" class="btn-brand hidden px-7 py-2 text-base lg:inline-block">Contact</a>
+
+        <button id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav"
+            class="flex h-11 w-11 items-center justify-center rounded-lg border border-neutral-700 text-2xl lg:hidden">
+            <i id="menuIcon" class="fas fa-bars" aria-hidden="true"></i>
         </button>
-      </div>
-      <h2 id="mobile-menu-title" class="sr-only">Mobile Navigation</h2>
-      <ul class="flex flex-col space-y-4 text-xl text-center">
-        <li><a href="#home"
-            class="block w-full rounded-lg hover:bg-white/5 hover:text-amber-400 transition-colors duration-200 py-2">Home</a>
-        </li>
-        <li><a href="#about"
-            class="block w-full rounded-lg hover:bg-white/5 hover:text-amber-400 transition-colors duration-200 py-2">About</a>
-        </li>
-        <li><a href="#skills"
-            class="block w-full rounded-lg hover:bg-white/5 hover:text-amber-400 transition-colors duration-200 py-2">Tech
-            Stack</a>
-        </li>
-        <li><a href="#projects"
-            class="block w-full rounded-lg hover:bg-white/5 hover:text-amber-400 transition-colors duration-200 py-2">Projects</a>
-        </li>
-        <li><a href="#services"
-            class="block w-full rounded-lg hover:bg-white/5 hover:text-amber-400 transition-colors duration-200 py-2">Services</a>
-        </li>
-        <li><a href="#certificates"
-            class="block w-full rounded-lg hover:bg-white/5 hover:text-amber-400 transition-colors duration-200 py-2">Certificates</a>
-        </li>
-        <li><a href="#faq"
-            class="block w-full rounded-lg hover:bg-white/5 hover:text-amber-400 transition-colors duration-200 py-2">FAQ</a>
-        </li>
-        <li><a href="#contact"
-            class="block w-full mt-2 rounded-full border-2 border-amber-600 bg-amber-600 text-[#14161C] font-medium hover:bg-transparent hover:text-white transition-colors duration-200 py-2">Contact</a>
-        </li>
-      </ul>
-    </div>
-  </header>
-  <main>
-    <!-- Hero Section -->
-    <section id="home" class="relative w-[90%] mx-auto min-h-screen flex items-center md:pt-32 overflow-hidden">
-      <!-- Subtle grid backdrop, not a generic blurred glow -->
-      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.07]" aria-hidden="true">
-        <defs>
-          <pattern id="hero-grid" width="34" height="34" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="1" fill="#E3A73E" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#hero-grid)" />
-      </svg>
+    </header>
 
-      <div class="container relative mx-auto flex px-5 md:flex-row flex-col items-center justify-between">
-        <div class="md:hidden lg:max-w-md lg:w-full md:w-1/2 w-5/6 mb-6 md:mb-0" data-aos="zoom-in" data-aos-delay="100"
-          data-aos-once="true">
-          <div class="relative w-fit mx-auto">
-            <img
-              class="relative object-cover -mt-8 object-center rounded-full shadow-xl border-4 border-[#14161C] w-56 h-56"
-              alt="Amit Kumar - Frontend Developer" src="assets/images/amitkumar.jpg">
-          </div>
-        </div>
-        <div
-          class="lg:grow md:w-1/2 lg:pr-24 md:pr-16 flex flex-col md:items-start md:text-left items-center text-center">
-          <span
-            class="inline-flex items-center gap-2 px-4 py-1.5 mb-4 rounded-full text-sm font-medium bg-white/5 border border-white/10 text-amber-300"
-            data-aos="fade-up" data-aos-delay="0" data-aos-duration="600" data-aos-once="true" data-aos-offset="-300">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Available for freelance work
-          </span>
-          <p class="mono text-sm text-gray-400 mb-3" data-aos="fade-up" data-aos-delay="50" data-aos-duration="600"
-            data-aos-once="true" data-aos-offset="-300">amit@devstudio:~$ whoami</p>
-          <h1 class="title-font sm:text-4xl md:text-5xl lg:text-6xl text-3xl mb-2 font-medium text-amber-400"
-            data-aos="fade-right" data-aos-delay="100" data-aos-duration="800" data-aos-once="true"
-            data-aos-offset="-300"
-            style="font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif">
-            Amit Kumar
-          </h1>
-          <h2 class="title-font sm:text-4xl md:text-5xl lg:text-6xl text-3xl mb-6 font-bold text-white"
-            data-aos="fade-right" data-aos-delay="300" data-aos-duration="800" data-aos-once="true"
-            data-aos-offset="-300"
-            style="font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif">
-            Frontend Developer
-          </h2>
-          <p class="hidden md:block mb-8 text-lg leading-relaxed text-gray-200 max-w-xl" data-aos="fade-up"
-            data-aos-delay="500" data-aos-duration="800" data-aos-once="true" data-aos-offset="-300">
-            I build websites that feel fast and don't fight the person using them — mostly with
-            <span class="text-orange-400 font-bold">HTML</span>, <span class="text-blue-400 font-bold">CSS</span>,
-            <span class="text-yellow-400 font-bold">JavaScript</span>, and <span
-              class="text-blue-400 font-bold">Tailwind CSS</span>.
-            Most of what I've learned came from taking something apart to see how it worked, then building it again my
-            own way.
-          </p>
-          <div class="flex justify-center mt-4">
-            <a href="#projects"
-              class="inline-flex text-[#14161C] font-semibold border-2 bg-amber-400 rounded-full border-transparent
-            hover:bg-amber-300 duration-300 py-2.5 px-5
-              focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-opacity-75 md:text-lg shadow-md shadow-amber-900/40"
-              data-aos="fade-up" data-aos-delay="800" data-aos-duration="800" data-aos-once="true"
-              data-aos-offset="-300">
-              View Projects
-            </a>
-            <a href="#contact"
-              class="ml-4 inline-flex text-[#14161C] font-semibold border-2 border-transparent rounded-full bg-linear-to-r from-amber-600 to-amber-700
-            hover:bg-amber-300 duration-300 py-2.5 px-5
-              focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-opacity-75 md:text-lg shadow-md shadow-amber-900/40"
-              data-aos="fade-up" data-aos-delay="1000" data-aos-duration="800" data-aos-once="true"
-              data-aos-offset="-300">
-              Hire Me
-            </a>
-          </div>
-        </div>
-        <div class="hidden md:flex lg:max-w-md lg:w-full md:w-1/2 w-5/6" data-aos="zoom-in" data-aos-delay="500"
-          data-aos-once="true">
-          <div class="relative w-full flex justify-center">
-            <img class="relative object-cover object-center rounded-full shadow-xl w-[85%]"
-              alt="Amit Kumar - Frontend Developer" src="assets/images/amitkumar.jpg">
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- About Page -->
-    <section id="about" class="scroll-mt-20 -mt-24 py-4 md:py-16 px-6 md:px-12 lg:px-24 text-white">
-      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <!-- Profile Image -->
-        <div class="hidden md:flex justify-center md:justify-start relative" data-aos="fade-right" data-aos-delay="100"
-          data-aos-duration="800">
-          <img src="assets/images/amitkumar.jpg" alt="Amit's profile"
-            class="relative w-lg h-lg rounded-2xl object-cover shadow-2xl">
-        </div>
-        <!-- Text Content -->
-        <div class="space-y-5" data-aos="fade-left" data-aos-delay="200" data-aos-duration="1000">
-          <span class="text-sm font-semibold text-amber-400">Get to know me</span>
-          <h2 class="text-4xl font-bold text-amber-400 -mt-2" data-aos="fade-up" data-aos-delay="300">
-            About Me
-          </h2>
-          <p class="text-lg text-gray-200 leading-relaxed" data-aos="fade-up" data-aos-delay="400">
-            I'm <span class="font-semibold text-white">Amit</span>, a <span class="text-amber-300">front-end
-              developer</span>. I spend most of my time in <span class="text-orange-400 font-medium">HTML</span>, <span
-              class="text-amber-400 font-medium">CSS</span>,
-            <span class="text-yellow-400 font-medium">JavaScript</span>, and <span
-              class="text-amber-400 font-medium">Tailwind CSS</span>, turning designs and half-formed ideas into
-            pages that actually work.
-          </p>
-          <p class="text-lg text-gray-300 leading-relaxed" data-aos="fade-up" data-aos-delay="500">
-            Right now I'm learning <span class="text-amber-400 font-medium">React</span> properly — enough to be
-            dangerous, not enough to call myself an expert yet.
-          </p>
+    <main id="main">
 
-          <a href="#contact"
-            class="inline-block mt-4 px-6 py-3 bg-amber-600 border-2 border-transparent
-          hover:border-amber-400 rounded-xl text-[#14161C] font-semibold shadow-lg shadow-amber-900/30 hover:-translate-y-0.5 transition-all duration-300"
-            data-aos="zoom-in" data-aos-delay="700">
-            <!-- Mail Icon SVG -->
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 inline-block mr-2" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            Let's Connect
-          </a>
-        </div>
-      </div>
-    </section>
+        <!-- HERO -->
+        <section id="home" class="flex min-h-screen scroll-mt-20 items-center px-5 pb-12 pt-28 sm:px-8 lg:px-16">
+            <div class="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
 
-    <!-- Tech Stack Section -->
-    <section id="skills" class="scroll-mt-20 py-16 md:py-20 px-6 md:px-12 lg:px-24">
-      <div class="max-w-6xl mx-auto">
+                <div class="z-10 text-center lg:text-left">
 
-        <div class="text-center">
-          <span class="text-sm font-semibold text-amber-400" data-aos="fade-up" data-aos-delay="50"
-            data-aos-duration="500">My toolbox</span>
-          <h2 class="mt-2 text-3xl font-extrabold inline-block relative
-            after:absolute after:w-4/6 after:h-1 after:left-0 after:right-0
-            after:-bottom-4 after:mx-auto after:bg-amber-400 after:rounded-full" data-aos="fade-up"
-            data-aos-delay="100" data-aos-duration="500">
-            Tech Stack
-          </h2>
-          <p class="mt-8 max-w-2xl mx-auto text-gray-300 leading-relaxed" data-aos="fade" data-aos-delay="200"
-            data-aos-duration="500">
-            The languages, frameworks, and tools I use to design, build, and ship polished web experiences.
-          </p>
-        </div>
+                    <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-neutral-800 bg-neutral-950 px-4 py-1.5 text-sm text-gray-300"
+                        data-aos="fade-up" data-aos-once="true" data-aos-offset="-300">
+                        <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+                        Available for freelance work
+                    </p>
 
-        <!-- Category Filter Tabs -->
-        <div class="flex flex-wrap justify-center gap-3 mt-10">
-          <button data-filter="all"
-            class="tab-btn active px-5 py-2 rounded-full text-sm font-semibold border border-white/15 bg-white/5 hover:border-amber-400/50 transition-all duration-300"
-            data-aos="fade" data-aos-delay="300" data-aos-duration="500">
-            All
-          </button>
-          <button data-filter="language"
-            class="tab-btn px-5 py-2 rounded-full text-sm font-semibold border border-white/15 bg-white/5 hover:border-amber-400/50 transition-all duration-300"
-            data-aos="fade" data-aos-delay="500" data-aos-duration="500">
-            Languages
-          </button>
-          <button data-filter="framework"
-            class="tab-btn px-5 py-2 rounded-full text-sm font-semibold border border-white/15 bg-white/5 hover:border-amber-400/50 transition-all duration-300"
-            data-aos="fade" data-aos-delay="600" data-aos-duration="500">
-            Frameworks &amp; Libraries
-          </button>
-          <button data-filter="tool"
-            class="tab-btn px-5 py-2 rounded-full text-sm font-semibold border border-white/15 bg-white/5 hover:border-amber-400/50 transition-all duration-300"
-            data-aos="fade" data-aos-delay="700" data-aos-duration="500">
-            Tools &amp; Platform
-          </button>
-        </div>
+                    <h1 data-aos="fade-up" data-aos-delay="100" data-aos-once="true" data-aos-offset="-300">
+                        <span class="mb-2 block text-base font-medium text-gray-400 sm:text-lg">Hi, I'm Amit
+                            Kumar</span>
+                        <span
+                            class="brand-text block pb-1 text-4xl font-extrabold leading-tight sm:text-5xl xl:text-6xl">Frontend
+                            Developer</span>
+                    </h1>
 
-        <!-- Skill Icon Grid -->
-        <div id="skill-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-5 mt-12">
+                    <p class="mx-auto mb-7 mt-6 max-w-lg text-base leading-relaxed text-gray-400 sm:text-lg lg:mx-0"
+                        data-aos="fade-up" data-aos-delay="200" data-aos-once="true" data-aos-offset="-300">
+                        I build fast, responsive websites with clean code and an eye for small details — mostly with
+                        HTML, CSS, JavaScript, and Tailwind CSS.
+                    </p>
 
-          <!-- HTML5 -->
-          <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-orange-400/50 hover:-translate-y-1.5"
-            data-aos="zoom-in" data-aos-delay="200" data-aos-duration="400" data-category="language"
-            title="HTML5 — Advanced">
-            <i
-              class="fa-brands fa-html5 text-4xl text-orange-500 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200">HTML5</span>
-          </div>
+                    <div class="mb-8 flex justify-center gap-4 lg:justify-start" data-aos="fade-up" data-aos-delay="300"
+                        data-aos-once="true" data-aos-offset="-300">
+                        <a href="https://github.com/amitdevstudio" target="_blank" rel="noopener noreferrer"
+                            aria-label="GitHub" class="icon-btn"><i class="fab fa-github" aria-hidden="true"></i></a>
+                        <!-- TODO: replace # with your real LinkedIn profile URL -->
+                        <a href="#" aria-label="LinkedIn" class="icon-btn"><i class="fab fa-linkedin-in"
+                                aria-hidden="true"></i></a>
+                        <!-- TODO: replace # with your real Instagram profile URL -->
+                        <a href="#" aria-label="Instagram" class="icon-btn"><i class="fab fa-instagram"
+                                aria-hidden="true"></i></a>
+                    </div>
 
-          <!-- CSS3 -->
-          <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-blue-400/50 hover:-translate-y-1.5"
-            data-aos="zoom-in" data-aos-delay="400" data-aos-duration="400" data-category="language"
-            title="CSS3 — Advanced">
-            <i
-              class="fa-brands fa-css3-alt text-4xl text-blue-500 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200">CSS3</span>
-          </div>
+                    <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start"
+                        data-aos="fade-up" data-aos-delay="400" data-aos-once="true" data-aos-offset="-300">
+                        <a href="#contact" class="btn-brand px-8 py-3">Hire Me</a>
+                        <!-- TODO: replace # with the path to your CV, e.g. assets/Amit-Kumar-CV.pdf -->
+                        <a href="#" class="btn-outline px-8 py-3">Download CV</a>
+                    </div>
 
-          <!-- JavaScript -->
-          <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-yellow-400/50 hover:-translate-y-1.5"
-            data-aos="zoom-in" data-aos-delay="600" data-aos-duration="400" data-category="language"
-            title="JavaScript (ES6+) — Proficient">
-            <i
-              class="fa-brands fa-js text-4xl text-yellow-400 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200">JavaScript</span>
-          </div>
-
-          <!-- Tailwind CSS -->
-          <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-cyan-400/50 hover:-translate-y-1.5"
-            data-aos="zoom-in" data-aos-delay="800" data-aos-duration="400" data-category="framework"
-            title="Tailwind CSS — Advanced">
-            <i
-              class="fa-solid fa-wind text-4xl text-cyan-400 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200 text-center">Tailwind CSS</span>
-          </div>
-
-          <!-- TypeScript -->
-          <!-- <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-blue-400/50 hover:-translate-y-1.5"
-            data-category="language" title="TypeScript — Learning">
-            <i
-              class="fa-solid fa-code text-4xl text-blue-400 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200">TypeScript</span>
-          </div> -->
-
-          <!-- React -->
-          <!-- <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-sky-400/50 hover:-translate-y-1.5"
-            data-category="framework" title="React — Learning / Building">
-            <i
-              class="fa-brands fa-react text-4xl text-sky-400 group-hover:scale-110 group-hover:rotate-45 transition-all duration-500"></i>
-            <span class="text-sm font-medium text-gray-200">React</span>
-          </div> -->
-
-          <!-- Next.js -->
-          <!-- <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-gray-300/50 hover:-translate-y-1.5"
-            data-category="framework" title="Next.js — Exploring">
-            <i class="fa-solid fa-n text-4xl text-gray-200 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200">Next.js</span>
-          </div> -->
-
-          <!-- Sass -->
-          <!-- <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-amber-400/50 hover:-translate-y-1.5"
-            data-category="framework" title="Sass / SCSS — Proficient">
-            <i
-              class="fa-brands fa-sass text-4xl text-amber-400 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200">Sass</span>
-          </div> -->
-
-          <!-- Node.js -->
-          <!-- <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-emerald-400/50 hover:-translate-y-1.5"
-            data-category="tool" title="Node.js — Basics">
-            <i
-              class="fa-brands fa-node-js text-4xl text-emerald-500 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200">Node.js</span>
-          </div> -->
-
-          <!-- Git -->
-          <!-- <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-red-400/50 hover:-translate-y-1.5"
-            data-category="tool" title="Git — Proficient">
-            <i
-              class="fa-brands fa-git-alt text-4xl text-red-500 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200">Git</span>
-          </div> -->
-
-          <!-- GitHub -->
-          <!-- <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-gray-300/50 hover:-translate-y-1.5"
-            data-category="tool" title="GitHub — Proficient">
-            <i
-              class="fa-brands fa-github text-4xl text-gray-200 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200">GitHub</span>
-          </div> -->
-
-          <!-- Figma -->
-          <!-- <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-amber-400/50 hover:-translate-y-1.5"
-            data-category="tool" title="Figma — Proficient">
-            <i
-              class="fa-brands fa-figma text-4xl text-amber-400 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200">Figma</span>
-          </div> -->
-
-          <!-- npm -->
-          <!-- <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-red-400/50 hover:-translate-y-1.5"
-            data-category="tool" title="npm — Proficient">
-            <i
-              class="fa-brands fa-npm text-4xl text-red-500 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200">npm</span>
-          </div> -->
-
-          <!-- VS Code -->
-          <!-- <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-blue-400/50 hover:-translate-y-1.5"
-            data-category="tool" title="VS Code — Daily driver">
-            <i
-              class="fa-solid fa-laptop-code text-4xl text-blue-400 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200 text-center">VS Code</span>
-          </div> -->
-
-          <!-- Vite -->
-          <!-- <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-purple-400/50 hover:-translate-y-1.5"
-            data-category="tool" title="Vite — Proficient">
-            <i
-              class="fa-solid fa-bolt text-4xl text-purple-400 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200">Vite</span>
-          </div> -->
-
-          <!-- Postman -->
-          <!-- <div
-            class="skill-card group relative flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-2 hover:border-orange-400/50 hover:-translate-y-1.5"
-            data-category="tool" title="Postman — Basics">
-            <i
-              class="fa-solid fa-paper-plane text-4xl text-orange-400 group-hover:scale-110 transition-transform duration-300"></i>
-            <span class="text-sm font-medium text-gray-200">Postman</span>
-          </div> -->
-
-        </div>
-
-        <p id="empty-state" class="hidden text-center text-gray-400 mt-10">No skills in this category yet.</p>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="scroll-mt-8 py-20 md:py-20 px-6 md:px-12 lg:px-24">
-      <div class="max-w-6xl mx-auto px-4">
-        <div class="text-center">
-          <span class="text-sm font-semibold text-amber-400" data-aos="fade-up" data-aos-delay="50"
-            data-aos-duration="300">Portfolio</span>
-          <h2 class="mt-2 text-3xl font-extrabold inline-block relative
-        after:absolute after:w-4/6 after:h-1 after:left-0 after:right-0
-        after:-bottom-4 after:mx-auto after:bg-amber-400 after:rounded-full" data-aos="fade-up" data-aos-delay="100"
-            data-aos-duration="300">
-            Featured Projects
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
-
-          <!-- Project Cards -->
-          <!-- Project 1 -->
-          <div
-            class="group relative rounded-2xl p-[1.5px] bg-linear-to-br from-white/10 via-white/5 to-white/10 hover:from-amber-400 hover:via-amber-400 hover:to-amber-400 transition-all duration-500 hover:-translate-y-2"
-            data-aos="zoom-in" data-aos-delay="100" data-aos-duration="500">
-            <div
-              class="relative h-full rounded-2xl overflow-hidden bg-linear-to-br from-[#1D2029] to-[#12141A] shadow-xl/30">
-
-              <div class="relative aspect-video overflow-hidden">
-                <img src="/assets/images/project1.png"
-                  srcset="/assets/images/project1.png 1600w, /assets/images/project1.png 800w"
-                  sizes="(max-width: 768px) 100vw, 500px" alt="Project Preview"
-                  class="w-full h-full object-cover ..." />
-                <div class="absolute inset-0 bg-linear-to-t from-[#1a0f2e] via-transparent to-transparent opacity-60">
-                </div>
-                <div
-                  class="absolute top-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 -translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                  <a href="https://soleforge.netlify.app" aria-label="Live Demo" target="_blank"
-                    class="w-9 h-9 flex items-center justify-center rounded-full bg-white/90 text-[#14161C] hover:bg-white transition">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
-                  </a>
-                  <a href="https://github.com/amitdevstudio/soleforge.github.io" target="_blank"
-                    aria-label="GitHub Repository"
-                    class="w-9 h-9 flex items-center justify-center rounded-full bg-white/90 text-[#14161C] hover:bg-white transition">
-                    <i class="fa-brands fa-github text-sm"></i>
-                  </a>
-                </div>
-              </div>
-
-              <div class="p-6">
-                <div class="flex flex-wrap gap-2 mb-3">
-                  <span
-                    class="text-xs font-semibold text-orange-500 bg-orange-400/10 border border-orange-400/20 rounded-full px-3 py-1">HTML</span>
-                  <span
-                    class="text-xs font-semibold text-blue-400 bg-orange-400/10 border border-orange-400/20 rounded-full px-3 py-1">Tailwind
-                    CSS</span>
-                  <span
-                    class="text-xs font-semibold text-yellow-300 bg-orange-400/10 border border-orange-400/20 rounded-full px-3 py-1">JavaScript</span>
+                    <dl class="mx-auto flex max-w-md flex-wrap justify-center gap-x-8 gap-y-4 lg:mx-0 lg:justify-start"
+                        data-aos="fade-up" data-aos-delay="500" data-aos-once="true" data-aos-offset="-300">
+                        <div>
+                            <dt class="sr-only">Years learning</dt>
+                            <dd class="font-display brand-text text-2xl font-bold">1+</dd>
+                            <p class="mt-1 text-sm text-gray-400" aria-hidden="true">Years learning</p>
+                        </div>
+                        <div>
+                            <dt class="sr-only">Projects</dt>
+                            <dd class="font-display brand-text text-2xl font-bold">1+</dd>
+                            <p class="mt-1 text-sm text-gray-400" aria-hidden="true">Projects</p>
+                        </div>
+                        <div>
+                            <dt class="sr-only">Technologies</dt>
+                            <dd class="font-display brand-text text-2xl font-bold">5+</dd>
+                            <p class="mt-1 text-sm text-gray-400" aria-hidden="true">Technologies</p>
+                        </div>
+                    </dl>
                 </div>
 
-                <h3 class="text-lg font-semibold text-white group-hover:text-amber-300 transition-colors duration-300">
-                  SoleForge — Footwear Landing Page
-                </h3>
-
-                <p class="text-slate-300 text-sm mt-2 leading-relaxed line-clamp-3">
-                  A modern footwear landing page designed with a clean aesthetic, responsive layout, and engaging
-                  product-focused visuals.
-                </p>
-
-                <div class="flex gap-3 mt-5">
-                  <a href="https://soleforge.netlify.app" target="_blank"
-                    class="flex-1 text-center px-4 py-2 text-sm rounded-md border-2 border-amber-600 bg-amber-600 text-[#14161C] font-semibold hover:bg-transparent hover:text-white transition">
-                    Live Demo
-                  </a>
-                  <a href="https://github.com/amitdevstudio/soleforge.github.io" target="_blank"
-                    class="flex-1 text-center px-4 py-2 text-sm rounded-md border border-white/40 text-white hover:bg-white/10 hover:border-white transition">
-                    GitHub
-                  </a>
+                <div class="relative order-first flex items-center justify-center lg:order-none" data-aos="zoom-in"
+                    data-aos-delay="200" data-aos-once="true">
+                    <div class="brand-bg absolute aspect-square w-60 rounded-full opacity-40 blur-3xl sm:w-80 lg:w-[26rem]"
+                        aria-hidden="true"></div>
+                    <img src="amitdevstudio.github.io-main/assets/images/amitkumar.jpg" alt="Portrait of Amit Kumar"
+                        class="relative z-10 aspect-square w-52 rounded-full border-4 border-orange-500 object-cover sm:w-72 lg:w-96">
                 </div>
-              </div>
             </div>
-          </div>
+        </section>
 
-          <!-- Project 2 -->
-          <!-- Duplicate card for more projects -->
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Service -->
-    <section id="services" class="scroll-mt-12 -mt-20 py-20 md:py-16 px-6 md:px-12 lg:px-24">
-      <div class="max-w-5xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-10 md:gap-16">
-          <!-- Intro column -->
-          <div data-aos="fade-right" data-aos-duration="500">
-            <span class="text-sm font-semibold text-amber-400">What I do</span>
-            <h2 class="mt-2 text-3xl font-extrabold">
-              A few things<br>I actually do
-            </h2>
-            <p class="mt-5 text-gray-300 leading-relaxed max-w-sm">
-              I'm not an agency, so this isn't a services menu — it's a short, honest list of the work
-              I take on and I'm good at.
-            </p>
-          </div>
-
-          <!-- List column -->
-          <div class="divide-y divide-white/10 border-t border-b border-white/10">
-
-            <div class="py-6 flex gap-5" data-aos="fade-left" data-aos-duration="500" data-aos-delay="200">
-              <span class="mono text-sm text-amber-400/70 pt-1 w-6 shrink-0">01</span>
-              <div>
-                <h3 class="text-lg font-semibold text-white">Frontend builds</h3>
-                <p class="mt-1.5 text-gray-300 leading-relaxed">
-                  Turning a design or a rough idea into a working site with HTML, CSS, JavaScript, and Tailwind —
-                  the kind of work you're looking at right now.
-                </p>
-              </div>
-            </div>
-
-            <div class="py-6 flex gap-5" data-aos="fade-left" data-aos-duration="500" data-aos-delay="300">
-              <span class="mono text-sm text-amber-400/70 pt-1 w-6 shrink-0">02</span>
-              <div>
-                <h3 class="text-lg font-semibold text-white">Landing pages</h3>
-                <p class="mt-1.5 text-gray-300 leading-relaxed">
-                  Product or brand pages that load fast and don't get in the way of the thing you're trying to sell.
-                </p>
-              </div>
-            </div>
-
-            <div class="py-6 flex gap-5" data-aos="fade-left" data-aos-duration="500" data-aos-delay="400">
-              <span class="mono text-sm text-amber-400/70 pt-1 w-6 shrink-0">03</span>
-              <div>
-                <h3 class="text-lg font-semibold text-white">Forms that actually work</h3>
-                <p class="mt-1.5 text-gray-300 leading-relaxed">
-                  Contact forms, newsletter signups, anything that needs to submit somewhere and confirm it worked —
-                  like the ones on this page.
-                </p>
-              </div>
-            </div>
-
-            <div class="py-6 flex gap-5" data-aos="fade-left" data-aos-duration="500" data-aos-delay="500">
-              <span class="mono text-sm text-amber-400/70 pt-1 w-6 shrink-0">04</span>
-              <div>
-                <h3 class="text-lg font-semibold text-white">Cleanup &amp; speed passes</h3>
-                <p class="mt-1.5 text-gray-300 leading-relaxed">
-                  If a site feels sluggish or the code has gotten messy, I'll go through it and tighten it up.
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Certificates Section -->
-    <section id="certificates" class="scroll-mt-12 py-16 md:py-20 px-6 md:px-12 lg:px-24">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center">
-          <span class="text-sm font-semibold text-amber-400" data-aos="fade-up" data-aos-delay="50"
-            data-aos-duration="300">Credentials</span>
-          <h2 class="mt-2 text-3xl font-extrabold inline-block relative 
-        after:absolute after:w-4/6 after:h-1 after:left-0 after:right-0
-        after:-bottom-4 after:mx-auto after:bg-amber-400 after:rounded-full" data-aos="fade-up" data-aos-delay="100"
-            data-aos-duration="300">
-            Certificates
-          </h2>
-        </div>
-
-        <!-- Empty state: swap this block out for real certificate cards once available.
-             Duplicate the template below (in an HTML comment further down this file)
-             once per certificate — title, issuer, date, and link. -->
-        <div
-          class="mt-12 max-w-xl mx-auto text-center rounded-2xl border border-white/10 bg-linear-to-br from-[#1D2029] to-[#12141A] p-10"
-          data-aos="fade-up" data-aos-delay="150" data-aos-duration="400">
-          <div
-            class="w-14 h-14 mx-auto rounded-2xl bg-amber-400/10 flex items-center justify-center text-amber-400 mb-5">
-            <i class="fa-solid fa-award text-2xl"></i>
-          </div>
-          <h3 class="text-lg font-semibold text-white">First certificates on the way</h3>
-          <p class="mt-2 text-gray-300 leading-relaxed">
-            I'm currently working through a few courses. This section will list them, with a link to each
-            credential, as soon as they're complete.
-          </p>
-        </div>
-
-        <!-- Certificate card template — duplicate this comment block into a real
-             <div> once you have a certificate to show, then fill in the details.
-        <div class="group relative rounded-2xl p-[1.5px] bg-linear-to-br from-white/10 via-white/5 to-white/10 hover:from-amber-400 hover:to-amber-600 transition-all duration-500 hover:-translate-y-2">
-          <div class="relative h-full rounded-2xl overflow-hidden bg-linear-to-br from-[#1D2029] to-[#12141A] shadow-xl/30 p-6">
-            <div class="w-14 h-14 rounded-2xl bg-amber-400/10 flex items-center justify-center text-amber-400 mb-5">
-              <i class="fa-solid fa-award text-2xl"></i>
-            </div>
-            <span class="text-xs font-semibold text-amber-400 bg-amber-400/10 border border-amber-400/20 rounded-full px-3 py-1">Category</span>
-            <h3 class="text-lg font-semibold text-white mt-3 group-hover:text-amber-300 transition-colors duration-300">
-              Certificate Title
-            </h3>
-            <p class="text-slate-300 text-sm mt-2 leading-relaxed">Issuer &middot; Month Year</p>
-            <a href="#" target="_blank" class="inline-flex items-center gap-2 mt-5 text-sm font-medium text-amber-400 hover:text-amber-300 transition-colors">
-              View Certificate <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-            </a>
-          </div>
-        </div>
-        -->
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="scroll-mt-12 py-16 md:py-24 px-6 md:px-12 lg:px-20 max-w-4xl mx-auto">
-      <div class="mb-12 md:mb-16 text-center" data-aos="fade-up" data-aos-delay="100">
-        <span class="text-sm font-semibold text-amber-400">Got questions?</span>
-        <h2 class="mt-2 text-4xl sm:text-5xl font-extrabold text-white">Frequently Asked Questions</h2>
-      </div>
-      <div class="space-y-4">
-        <!-- FAQ Item 1 -->
-        <div
-          class="accordion-item rounded-xl border border-white/10 bg-white/3 px-6 hover:border-white/20 transition-colors duration-300"
-          data-aos="fade-up" data-aos-delay="200">
-          <button type="button"
-            class="accordion-header group relative w-full text-left font-semibold py-6 flex items-center justify-between text-white group-[.active]:text-amber-300 focus:outline-none focus:ring-0">
-            <span class="mr-4 text-lg">What technologies do you specialize in?</span>
-            <span
-              class="shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-white/5 group-[.active]:bg-amber-400 transition-colors duration-300">
-              <svg
-                class="w-4 h-4 text-amber-400 group-[.active]:text-white transform transition-transform duration-300 group-[.active]:rotate-45"
-                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
-                </path>
-              </svg>
-            </span>
-          </button>
-          <div class="accordion-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
-            <p class="pb-6 text-gray-300 leading-relaxed">
-              I specialize in modern front-end technologies including <span
-                class="text-amber-300 font-medium">HTML5</span>, <span class="text-amber-300 font-medium">CSS3</span>,
-              <span class="text-amber-300 font-medium">JavaScript (ES6+)</span>, and frameworks/libraries such as <span
-                class="text-amber-300 font-medium">React</span> and <span class="text-amber-300 font-medium">Tailwind
-                CSS</span>.
-            </p>
-          </div>
-        </div>
-        <!-- FAQ Item 2 -->
-        <div
-          class="accordion-item rounded-xl border border-white/10 bg-white/3 px-6 hover:border-white/20 transition-colors duration-300"
-          data-aos="fade-up" data-aos-delay="300">
-          <button type="button"
-            class="accordion-header group relative w-full text-left font-semibold py-6 flex items-center justify-between text-white group-[.active]:text-amber-300 focus:outline-none focus:ring-0">
-            <span class="mr-4 text-lg">Can I hire you for freelance projects?</span>
-            <span
-              class="shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-white/5 group-[.active]:bg-amber-400 transition-colors duration-300">
-              <svg
-                class="w-4 h-4 text-amber-400 group-[.active]:text-white transform transition-transform duration-300 group-[.active]:rotate-45"
-                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
-                </path>
-              </svg>
-            </span>
-          </button>
-          <div class="accordion-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
-            <p class="pb-6 text-gray-300 leading-relaxed">
-              Absolutely! I am currently open to new freelance opportunities. Please feel free to reach out through the
-              <a href="#contact" class="text-amber-400 hover:underline">contact form</a> or email me directly.
-            </p>
-          </div>
-        </div>
-        <!-- FAQ Item 3 -->
-        <div
-          class="accordion-item rounded-xl border border-white/10 bg-white/3 px-6 hover:border-white/20 transition-colors duration-300"
-          data-aos="fade-up" data-aos-delay="400">
-          <button type="button"
-            class="accordion-header group relative w-full text-left font-semibold py-6 flex items-center justify-between text-white group-[.active]:text-amber-300 focus:outline-none focus:ring-0">
-            <span class="mr-4 text-lg">Do you offer website redesign services?</span>
-            <span
-              class="shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-white/5 group-[.active]:bg-amber-400 transition-colors duration-300">
-              <svg
-                class="w-4 h-4 text-amber-400 group-[.active]:text-white transform transition-transform duration-300 group-[.active]:rotate-45"
-                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
-                </path>
-              </svg>
-            </span>
-          </button>
-          <div class="accordion-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
-            <p class="pb-6 text-gray-300 leading-relaxed">
-              Yes, I can help you modernize your website with a fresh, responsive design and optimized code to match
-              your
-              brand's vision.
-            </p>
-          </div>
-        </div>
-        <!-- FAQ Item 4 -->
-        <div
-          class="accordion-item rounded-xl border border-white/10 bg-white/3 px-6 hover:border-white/20 transition-colors duration-300"
-          data-aos="fade-up" data-aos-delay="500">
-          <button type="button"
-            class="accordion-header group relative w-full text-left font-semibold py-6 flex items-center justify-between text-white group-[.active]:text-amber-300 focus:outline-none focus:ring-0">
-            <span class="mr-4 text-lg">Can you build projects entirely from scratch?</span>
-            <span
-              class="shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-white/5 group-[.active]:bg-amber-400 transition-colors duration-300">
-              <svg
-                class="w-4 h-4 text-amber-400 group-[.active]:text-white transform transition-transform duration-300 group-[.active]:rotate-45"
-                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
-                </path>
-              </svg>
-            </span>
-          </button>
-          <div class="accordion-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
-            <p class="pb-6 text-gray-300 leading-relaxed">
-              Absolutely. I can handle projects from initial planning and design to full development and deployment.
-            </p>
-          </div>
-        </div>
-        <!-- FAQ Item 5 -->
-        <div
-          class="accordion-item rounded-xl border border-white/10 bg-white/3 px-6 hover:border-white/20 transition-colors duration-300"
-          data-aos="fade-up" data-aos-delay="600">
-          <button type="button"
-            class="accordion-header group relative w-full text-left font-semibold py-6 flex items-center justify-between text-white group-[.active]:text-amber-300 focus:outline-none focus:ring-0">
-            <span class="mr-4 text-lg">Do you have any live project examples or a portfolio?</span>
-            <span
-              class="shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-white/5 group-[.active]:bg-amber-400 transition-colors duration-300">
-              <svg
-                class="w-4 h-4 text-amber-400 group-[.active]:text-white transform transition-transform duration-300 group-[.active]:rotate-45"
-                fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
-                </path>
-              </svg>
-            </span>
-          </button>
-          <div class="accordion-content overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
-            <p class="pb-6 text-gray-300 leading-relaxed">
-              Yes! Check out the <a href="#projects" class="text-amber-400 hover:underline">Projects section</a> of my
-              portfolio for live previews and GitHub links.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Contact Section -->
-    <section id="contact" class="scroll-mt-20 md:py-16 px-6 md:px-12 lg:px-24 text-white">
-      <div class="grid grid-cols-1 sm:grid-cols-2 items-start gap-12 p-8 mx-auto max-w-4xl">
-        <!-- Left: Info -->
-        <div data-aos="fade-right" data-aos-delay="100" data-aos-duration="700">
-          <span class="text-sm font-semibold text-amber-400">Get in touch</span>
-          <h1 class="text-3xl font-semibold mt-2 text-amber-400">
-            Let's Talk
-          </h1>
-          <p class="text-sm mt-4 leading-relaxed text-gray-300" data-aos="fade-up" data-aos-delay="200"
-            data-aos-duration="500">
-            Got a project in mind? Send me a message and I'll get back to you
-            and help you make it real.
-          </p>
-          <!-- Email -->
-          <div class="mt-12">
-            <h2 class="text-base font-semibold" data-aos="fade-up" data-aos-delay="300" data-aos-duration="500">Email
-            </h2>
-            <ul class="mt-4">
-              <li class="flex items-center">
-                <div
-                  class="bg-[#e6e6e6cf] h-10 w-10 rounded-full flex items-center justify-center shrink-0 hover:scale-110 hover:shadow-lg hover:shadow-amber-500/30 transition-all duration-300"
-                  data-aos="fade-right" data-aos-delay="400" data-aos-duration="500">
-                  <!-- Email Icon -->
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="#007bff"
-                    viewBox="0 0 479.058 479.058">
-                    <path
-                      d="M434.146 59.882H44.912C20.146 59.882 0 80.028 0 104.794v269.47c0 24.766 20.146 44.912 44.912 44.912h389.234c24.766 0 44.912-20.146 44.912-44.912v-269.47c0-24.766-20.146-44.912-44.912-44.912zm0 29.941c2.034 0 3.969.422 5.738 1.159L239.529 264.631 39.173 90.982a14.902 14.902 0 0 1 5.738-1.159zm0 299.411H44.912c-8.26 0-14.971-6.71-14.971-14.971V122.615l199.778 173.141c2.822 2.441 6.316 3.655 9.81 3.655s6.988-1.213 9.81-3.655l199.778-173.141v251.649c-.001 8.26-6.711 14.97-14.971 14.97z" />
-                  </svg>
+        <!-- ABOUT -->
+        <section id="about" class="scroll-mt-20 px-5 py-20 sm:px-8 sm:py-24 lg:px-16">
+            <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 lg:gap-16">
+                <div class="hidden md:block" data-aos="fade-right" data-aos-duration="700">
+                    <img src="amitdevstudio.github.io-main/assets/images/amitkumar.jpg" alt="Amit Kumar at work"
+                        class="aspect-[4/5] w-full max-w-md rounded-2xl border border-neutral-800 object-cover shadow-2xl">
                 </div>
-                <a href="mailto:contact.amitdevstudio@gmail.com" class="text-md ml-4" title="Send an email"
-                  aria-label="Email" data-aos="fade-left" data-aos-delay="400" data-aos-duration="500">
-                  <small class="block">Mail</small>
-                  <span class="text-green-500 font-medium hover:underline">contact.amitdevstudio@gmail.com</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-          <!-- Social Links -->
-          <div class="mt-12">
-            <h2 class="text-base font-semibold" data-aos="fade-up" data-aos-delay="500" data-aos-duration="500">Socials
-            </h2>
-            <ul class="flex mt-4 space-x-4">
-              <!-- Facebook -->
-              <li
-                class="bg-[#e6e6e6cf] h-10 w-10 rounded-full flex items-center justify-center shrink-0 hover:scale-110 hover:shadow-lg hover:shadow-amber-500/30 transition-all duration-300"
-                data-aos="fade-up" data-aos-delay="600" data-aos-duration="500">
-                <!-- TODO: replace # with your real Facebook profile URL -->
-                <a href="#" title="Facebook" aria-label="Facebook">
-                  <!-- Icon -->
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="#007bff" viewBox="0 0 24 24">
-                    <path
-                      d="M6.812 13.937H9.33v9.312c0 .414.335.75.75.75l4.007.001a.75.75 0 0 0 .75-.75v-9.312h2.387a.75.75 0 0 0 .744-.657l.498-4a.75.75 0 0 0-.744-.843h-2.885c.113-2.471-.435-3.202 1.172-3.202 1.088-.13 2.804.421 2.804-.75V.909a.75.75 0 0 0-.648-.743A26.926 26.926 0 0 0 15.071 0c-7.01 0-5.567 7.772-5.74 8.437H6.812a.75.75 0 0 0-.75.75v4c0 .414.336.75.75.75z" />
-                  </svg>
-                </a>
-              </li>
-              <!-- LinkedIn -->
-              <li
-                class="bg-[#e6e6e6cf] h-10 w-10 rounded-full flex items-center justify-center shrink-0 hover:scale-110 hover:shadow-lg hover:shadow-amber-500/30 transition-all duration-300"
-                data-aos="fade-up" data-aos-delay="700" data-aos-duration="500">
-                <!-- TODO: replace # with your real LinkedIn profile URL -->
-                <a href="#" title="LinkedIn" aria-label="LinkedIn">
-                  <!-- Icon -->
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="#007bff"
-                    viewBox="0 0 511 512">
-                    <path
-                      d="M111.898 160.664H15.5c-8.285 0-15 6.719-15 15V497c0 8.285 6.715 15 15 15h96.398c8.286 0 15-6.715 15-15V175.664c0-8.281-6.714-15-15-15zm-15 321.336H30.5V190.664h66.398zm-33.195-385.605C28.852 96.395.5 68.043.5 33.195.5-1.652 28.852-30 63.703-30c34.848 0 63.195 28.352 63.195 63.195 0 34.848-28.347 63.195-63.195 63.195zm0 96.395c-18.308 0-33.203-14.891-33.203-33.2C30.5 44.891 45.395 30 63.703 30c18.305 0 33.195 14.89 33.195 33.195 0 18.309-14.89 33.2-33.195 33.2zM352.91 158.543c-22.8 0-45.273 5.496-65.398 15.777-.684-7.652-7.11-13.656-14.942-13.656h-96.406c-8.281 0-15 6.719-15 15V497c0 8.285 6.719 15 15 15h96.406c8.285 0 15-6.715 15-15V320.266c0-22.735 18.5-41.23 41.235-41.23s41.226 18.495 41.226 41.23V497c0 8.285 6.719 15 15 15h96.403c8.285 0 15-6.715 15-15V302.066c0-79.14-64.383-143.523-143.524-143.523z" />
-                  </svg>
-                </a>
-              </li>
-              <!-- Instagram -->
-              <li
-                class="bg-[#e6e6e6cf] h-10 w-10 rounded-full flex items-center justify-center shrink-0 hover:scale-110 hover:shadow-lg hover:shadow-amber-500/30 transition-all duration-300"
-                data-aos="fade-up" data-aos-delay="800" data-aos-duration="500">
-                <!-- TODO: replace # with your real Instagram profile URL -->
-                <a href="#" title="Instagram" aria-label="Instagram">
-                  <!-- Icon -->
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="#007bff" viewBox="0 0 24 24">
-                    <path
-                      d="M12 9.3a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4Zm0-1.8a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm5.85-.225a1.125 1.125 0 1 1-2.25 0 1.125 1.125 0 0 1 2.25 0ZM12 4.8c-2.227 0-2.59.006-3.626.052-.706.034-1.18.128-1.618.299a2.59 2.59 0 0 0-.972.633 2.601 2.601 0 0 0-.634.972c-.17.44-.265.913-.298 1.618C4.805 9.367 4.8 9.714 4.8 12c0 2.227.006 2.59.052 3.626.034.705.128 1.18.298 1.617.153.392.333.674.632.972.303.303.585.484.972.633.445.172.918.267 1.62.3.993.047 1.34.052 3.626.052 2.227 0 2.59-.006 3.626-.052.704-.034 1.178-.128 1.617-.298.39-.152.674-.333.972-.632.304-.303.485-.585.634-.972.171-.444.266-.918.299-1.62.047-.993.052-1.34.052-3.626 0-2.227-.006-2.59-.052-3.626-.034-.704-.128-1.18-.299-1.618a2.619 2.619 0 0 0-.633-.972 2.595 2.595 0 0 0-.972-.634c-.44-.17-.914-.265-1.618-.298-.993-.047-1.34-.052-3.626-.052ZM12 3c2.445 0 2.75.009 3.71.054.958.045 1.61.195 2.185.419A4.388 4.388 0 0 1 19.49 4.51c.457.45.812.994 1.038 1.595.222.573.373 1.227.418 2.185.042.96.054 1.265.054 3.71 0 2.445-.009 2.75-.054 3.71-.045.958-.196 1.61-.419 2.185a4.395 4.395 0 0 1-1.037 1.595 4.44 4.44 0 0 1-1.595 1.038c-.573.222-1.227.373-2.185.418-.96.042-1.265.054-3.71.054-2.445 0-2.75-.009-3.71-.054-.958-.045-1.61-.196-2.185-.419A4.402 4.402 0 0 1 4.51 19.49a4.414 4.414 0 0 1-1.037-1.595c-.224-.573-.374-1.227-.419-2.185C3.012 14.75 3 14.445 3 12c0-2.445.009-2.75.054-3.71s.195-1.61.419-2.185A4.392 4.392 0 0 1 4.51 4.51c.45-.458.994-.812 1.595-1.037.574-.224 1.226-.374 2.185-.419C9.25 3.012 9.555 3 12 3Z" />
-                  </svg>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <!-- Right: Form -->
-        <!-- ✅ Contact Form -->
-        <form action="https://formspree.io/f/mljrjllj" method="POST" id="contactForm" data-aos="fade-left"
-          data-aos-delay="200" data-aos-duration="700"
-          class="space-y-4 p-6 rounded-2xl border border-white/10 bg-white/3 shadow-xl/20">
-          <input type="text" name="name" placeholder="Name" required autocomplete="off" data-aos="fade-up"
-            data-aos-delay="250" data-aos-duration="500"
-            class="w-full bg-white/5 rounded-md py-2.5 px-4 border border-white/10 text-sm text-white placeholder-gray-400 outline-0 focus:border-amber-400 transition-colors" />
-          <input type="email" name="email" placeholder="Email" required autocomplete="off" data-aos="fade-up"
-            data-aos-delay="300" data-aos-duration="500"
-            class="w-full bg-white/5 rounded-md py-2.5 px-4 border border-white/10 text-sm text-white placeholder-gray-400 outline-0 focus:border-amber-400 transition-colors" />
-          <input type="text" name="subject" placeholder="Subject" autocomplete="off" data-aos="fade-up"
-            data-aos-delay="350" data-aos-duration="500"
-            class="w-full bg-white/5 rounded-md py-2.5 px-4 border border-white/10 text-sm text-white placeholder-gray-400 outline-0 focus:border-amber-400 transition-colors" />
-          <textarea name="message" rows="5" placeholder="Message" required autocomplete="off" data-aos="fade-up"
-            data-aos-delay="400" data-aos-duration="500"
-            class="w-full resize-none bg-white/5 rounded-md px-4 border border-white/10 text-sm text-white placeholder-gray-400 pt-2.5 outline-0 focus:border-amber-400 transition-colors"></textarea>
-          <button type="submit" data-aos="fade-up" data-aos-delay="450" data-aos-duration="500"
-            class="text-[#14161C] bg-amber-500 hover:bg-amber-400 rounded-md text-[15px] font-semibold px-4 py-3 w-full cursor-pointer mt-4 shadow-md shadow-amber-900/30 transition-all duration-300">
-            Send Message
-          </button>
-        </form>
-      </div>
-    </section>
-    <!-- ✅ Thank You Modal Overlay -->
-    <div id="thankYouOverlay" class="fixed inset-0 bg-black/50 hidden z-40"></div>
 
-    <!-- ✅ Thank You Modal Box -->
-    <div id="thankYouModal"
-      class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 max-w-md w-full bg-[#14161C] border border-white/10 text-white p-8 rounded-2xl shadow-2xl hidden z-50 text-center">
-      <div class="mx-auto mb-4 w-14 h-14 rounded-full bg-amber-400 flex items-center justify-center">
-        <i class="fa-solid fa-check text-xl"></i>
-      </div>
-      <h2 class="text-2xl font-bold mb-4 text-amber-400">
-        Thank You!</h2>
-      <p class="mb-6 text-gray-300">Got it — thanks for reaching out. I read every message myself and usually reply
-        within a day or two.</p>
-      <button id="closeThankYou"
-        class="bg-amber-500 hover:bg-amber-400 cursor-pointer px-6 py-2.5 rounded-md text-[#14161C] font-semibold transition-all duration-300">Close</button>
-    </div>
-  </main>
-  <footer class="">
-    <div class="bg-amber-600 py-6 text-[#14161C]" data-aos="fade-up" data-aos-duration="600">
-      <div class="mx-auto max-w-screen-2xl px-4 md:px-8">
-        <div class="flex flex-col items-center justify-between gap-2 md:flex-row">
-          <div class="mb-3 text-center md:mb-0 md:text-left">
-            <span class="font-bold uppercase tracking-widest">Newsletter</span>
-            <p>Get an email when I ship something new</p>
-          </div>
-          <div class="w-full md:max-w-md">
-            <form action="https://formspree.io/f/mzepevvg" method="POST" id="newsletterForm" class="flex w-full gap-2">
-              <input type="email" name="email" placeholder="Email" required autocomplete="off"
-                class="w-full flex-1 rounded border border-[#14161C]/40 bg-white/20 px-3 py-2 text-[#14161C] placeholder-[#14161C]/70 outline-none ring-[#14161C]/40 transition duration-100 focus:ring" />
-              <button type="submit" id="newsletterBtn"
-                class="inline-block rounded bg-white px-8 py-2 text-center text-sm font-semibold text-amber-700 outline-none ring-white/40 transition duration-100 hover:bg-gray-100 focus-visible:ring active:text-amber-800 md:text-base cursor-pointer">Send</button>
-            </form>
-            <p id="newsletterMsg" class="hidden text-sm mt-2"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="pt-12 lg:pt-16">
-      <div class="mx-auto max-w-screen-2xl px-4 md:px-8">
-        <div class="mb-16 grid grid-cols-2 gap-12 md:grid-cols-4 lg:grid-cols-6 lg:gap-8">
-          <div class="col-span-full lg:col-span-2" data-aos="fade-up" data-aos-delay="0" data-aos-duration="600">
-            <!-- logo - start -->
-            <div class="mb-4 lg:-mt-2">
-              <a href="#home" class="flex items-center font-bold text-2xl md:text-3xl text-white group">
-                <span
-                  class="mr-1.5 text-amber-500 group-hover:rotate-12 transition-transform duration-300 inline-block"><i
-                    class="fa-solid fa-code"></i></span>
-                <span>AmitDev</span><span class="bg-clip-text text-transparent bg-amber-400">Studio</span>
-              </a>
+                <div data-aos="fade-left" data-aos-duration="700">
+                    <p class="text-sm font-semibold text-orange-400">Get to know me</p>
+                    <h2 class="mt-2 text-3xl font-bold sm:text-4xl">About me</h2>
+                    <span class="brand-bg mt-4 block h-1 w-16 rounded-full"></span>
+
+                    <p class="mt-6 text-lg leading-relaxed text-gray-300">
+                        I'm Amit, a front-end developer. I spend most of my time in HTML, CSS, JavaScript, and
+                        Tailwind CSS, turning designs and half-formed ideas into pages that actually work.
+                    </p>
+                    <p class="mt-4 text-lg leading-relaxed text-gray-400">
+                        Most of what I know came from taking something apart to see how it worked, then building it
+                        again my own way. Right now I'm learning React properly — enough to be dangerous, not enough
+                        to call myself an expert yet.
+                    </p>
+                    <a href="#contact" class="btn-brand mt-8 px-7 py-3">Let's connect</a>
+                </div>
             </div>
-            <!-- logo - end -->
-            <p class="mb-6 sm:pr-8">Front-end developer. I build things with HTML, CSS, JavaScript, and Tailwind,
-              and I'm slowly teaching myself React.</p>
-            <!-- social - start -->
-            <div class="flex gap-4">
-              <!-- TODO: replace # with your real Instagram profile URL -->
-              <a href="#" title="Instagram" aria-label="Instagram"
-                class="text-gray-400 hover:text-amber-400 transition-colors duration-200">
-                <svg class="h-5 w-5" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"
-                  xmlns="http://www.w3.org/2000/svg">
-                  <path
-                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                </svg>
-              </a>
-              <!-- TODO: replace # with your real LinkedIn profile URL -->
-              <a href="#" title="LinkedIn" aria-label="LinkedIn"
-                class="text-gray-400 hover:text-amber-400 transition-colors duration-200">
-                <svg class="h-5 w-5" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"
-                  xmlns="http://www.w3.org/2000/svg">
-                  <path
-                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                </svg>
-              </a>
-              <a href="https://github.com/amitdevstudio" target="_blank" rel="noopener noreferrer" title="GitHub"
-                aria-label="GitHub" class="text-gray-400 hover:text-amber-400 transition-colors duration-200">
-                <svg class="h-5 w-5" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"
-                  xmlns="http://www.w3.org/2000/svg">
-                  <path
-                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                </svg>
-              </a>
+        </section>
+
+        <!-- TECH STACK -->
+        <section id="skills" class="scroll-mt-20 px-5 py-20 sm:px-8 sm:py-24 lg:px-16">
+            <div class="mx-auto max-w-6xl">
+                <div class="mb-12 text-center" data-aos="fade-up">
+                    <p class="text-sm font-semibold text-orange-400">My toolbox</p>
+                    <h2 class="mt-2 text-3xl font-bold sm:text-4xl">Tech stack</h2>
+                    <span class="brand-bg mx-auto mt-4 block h-1 w-16 rounded-full"></span>
+                    <p class="mx-auto mt-6 max-w-xl text-gray-400">What I build with day to day, and what I'm picking up
+                        next.</p>
+                </div>
+
+                <ul class="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+                    <li class="card flex flex-col items-center gap-3 p-6" data-aos="fade-up" data-aos-delay="0">
+                        <i class="fab fa-html5 text-4xl text-orange-500" aria-hidden="true"></i>
+                        <span class="font-medium">HTML5</span>
+                    </li>
+                    <li class="card flex flex-col items-center gap-3 p-6" data-aos="fade-up" data-aos-delay="80">
+                        <i class="fab fa-css3-alt text-4xl text-blue-500" aria-hidden="true"></i>
+                        <span class="font-medium">CSS3</span>
+                    </li>
+                    <li class="card flex flex-col items-center gap-3 p-6" data-aos="fade-up" data-aos-delay="160">
+                        <i class="fab fa-js text-4xl text-yellow-400" aria-hidden="true"></i>
+                        <span class="font-medium">JavaScript</span>
+                    </li>
+                    <li class="card flex flex-col items-center gap-3 p-6" data-aos="fade-up" data-aos-delay="240">
+                        <i class="fas fa-wind text-4xl text-cyan-400" aria-hidden="true"></i>
+                        <span class="font-medium">Tailwind CSS</span>
+                    </li>
+                    <li class="card flex flex-col items-center gap-3 border-dashed p-6" data-aos="fade-up"
+                        data-aos-delay="320">
+                        <i class="fab fa-react text-4xl text-sky-400" aria-hidden="true"></i>
+                        <span class="font-medium">React</span>
+                        <span class="rounded-full bg-neutral-900 px-2.5 py-0.5 text-xs text-gray-300">Learning</span>
+                    </li>
+                </ul>
             </div>
-            <!-- social - end -->
-          </div>
-          <!-- nav - start -->
-          <div data-aos="fade-up" data-aos-delay="100" data-aos-duration="600">
-            <div class="mb-4 font-bold uppercase tracking-widest">Menu</div>
-            <nav class="flex flex-col gap-4 text-gray-400">
-              <div>
-                <a href="#home" class="transition duration-100 hover:text-white hover:underline">Home</a>
-              </div>
-              <div>
-                <a href="#about" class="transition duration-100 hover:text-white hover:underline">About</a>
-              </div>
-              <div>
-                <a href="#skills" class="transition duration-100 hover:text-white hover:underline">Tech Stack</a>
-              </div>
-              <div>
-                <a href="#projects" class="transition duration-100 hover:text-white hover:underline">Projects</a>
-              </div>
-              <div>
-                <a href="#services" class="transition duration-100 hover:text-white hover:underline">Services</a>
-              </div>
-              <div>
-                <a href="#certificates"
-                  class="transition duration-100 hover:text-white hover:underline">Certificates</a>
-              </div>
-              <div>
-                <a href="#contact" class="transition duration-100 hover:text-white hover:underline">Contact</a>
-              </div>
-            </nav>
-          </div>
-          <!-- nav - end -->
-          <!-- nav - start -->
-          <div data-aos="fade-up" data-aos-delay="200" data-aos-duration="600">
-            <div class="mb-4 font-bold uppercase tracking-widest">Projects</div>
-            <nav class="flex flex-col gap-4 text-gray-400">
-              <a href="https://github.com/amitdevstudio/soleforge.github.io" target="_blank"
-                class="transition duration-100 hover:text-white hover:underline">SoleForge — Footwear Landing Page</a>
-            </nav>
-          </div>
-          <!-- nav - end -->
-          <!-- nav - start -->
-          <div data-aos="fade-up" data-aos-delay="300" data-aos-duration="600">
-            <div class="mb-4 font-bold uppercase tracking-widest">Services</div>
-            <nav class="flex flex-col gap-4 text-gray-400">
-              <div>
-                <a href="#services" class="transition duration-100 hover:text-white hover:underline">Responsive
-                  Web Design</a>
-              </div>
-              <div>
-                <a href="#services" class="transition duration-100 hover:text-white hover:underline">Landing
-                  Pages</a>
-              </div>
-              <div>
-                <a href="#services" class="transition duration-100 hover:text-white hover:underline">Portfolio
-                  Websites</a>
-              </div>
-              <div>
-                <a href="#" class="transition duration-100 hover:text-white hover:underline">Form
-                  Integration</a>
-              </div>
-              <div>
-                <a href="#services" class="transition duration-100 hover:text-white hover:underline">SEO
-                  Basics</a>
-              </div>
-              <div>
-                <a href="#services" class="transition duration-100 hover:text-white hover:underline">Performance
-                  Optimization</a>
-              </div>
-            </nav>
-          </div>
-          <!-- nav - end -->
-          <!-- nav - start -->
-          <div data-aos="fade-up" data-aos-delay="400" data-aos-duration="600">
-            <div class="mb-4 font-bold uppercase tracking-widest">Follow</div>
-            <nav class="flex flex-col gap-4 text-gray-400">
-              <div>
-                <!-- TODO: replace # with your real Instagram profile URL -->
-                <a href="#" class="transition duration-100 flex items-center hover:text-white hover:underline">
-                  <span><i class="fa-brands mr-2 fa-instagram"></i></span> Instagram</a>
-              </div>
-              <div>
-                <!-- TODO: replace # with your real Facebook profile URL -->
-                <a href="#" class="transition duration-100 flex items-center hover:text-white hover:underline">
-                  <span><i class="fa-brands mr-2 fa-facebook"></i></span> Facebook</a>
-              </div>
-              <div>
-                <a href="https://github.com/amitdevstudio" target="_blank" rel="noopener noreferrer"
-                  class="transition duration-100 flex items-center hover:text-white hover:underline">
-                  <span><i class="fa-brands mr-2 fa-github"></i></span> Github</a>
-              </div>
-            </nav>
-          </div>
-          <!-- nav - end -->
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="scroll-mt-20 px-5 py-20 sm:px-8 sm:py-24 lg:px-16">
+            <div class="mx-auto max-w-6xl">
+                <div class="mb-12 text-center" data-aos="fade-up">
+                    <p class="text-sm font-semibold text-orange-400">Portfolio</p>
+                    <h2 class="mt-2 text-3xl font-bold sm:text-4xl">Featured projects</h2>
+                    <span class="brand-bg mx-auto mt-4 block h-1 w-16 rounded-full"></span>
+                </div>
+
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <!-- Project 1 -->
+                    <article class="card overflow-hidden" data-aos="fade-up">
+                        <div class="aspect-video overflow-hidden bg-neutral-900">
+                            <img src="amitdevstudio.github.io-main/assets/images/project1.png"
+                                alt="Preview of the SoleForge footwear landing page" loading="lazy"
+                                class="h-full w-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <ul class="mb-3 flex flex-wrap gap-2" aria-label="Technologies used">
+                                <li
+                                    class="rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-400">
+                                    HTML</li>
+                                <li
+                                    class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-300">
+                                    Tailwind CSS</li>
+                                <li
+                                    class="rounded-full border border-yellow-500/30 bg-yellow-500/10 px-3 py-1 text-xs font-semibold text-yellow-300">
+                                    JavaScript</li>
+                            </ul>
+                            <h3 class="text-lg font-bold">SoleForge — footwear landing page</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-gray-400">
+                                A clean, responsive landing page for a footwear brand, built around big product
+                                visuals and a layout that stays readable on small screens.
+                            </p>
+                            <div class="mt-5 flex gap-3">
+                                <a href="https://soleforge.netlify.app" target="_blank" rel="noopener noreferrer"
+                                    class="btn-brand flex-1 px-4 py-2 text-sm">Live demo</a>
+                                <a href="https://github.com/amitdevstudio/soleforge.github.io" target="_blank"
+                                    rel="noopener noreferrer" class="btn-outline flex-1 px-4 py-2 text-sm">GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Project 2: duplicate the <article> above once you have another project -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="scroll-mt-20 px-5 py-20 sm:px-8 sm:py-24 lg:px-16">
+            <div class="mx-auto grid max-w-5xl gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
+                <div data-aos="fade-right">
+                    <p class="text-sm font-semibold text-orange-400">What I do</p>
+                    <h2 class="mt-2 text-3xl font-bold sm:text-4xl">A few things I actually do</h2>
+                    <span class="brand-bg mt-4 block h-1 w-16 rounded-full"></span>
+                    <p class="mt-6 max-w-sm leading-relaxed text-gray-400">
+                        I'm not an agency, so this isn't a services menu — it's a short, honest list of the work I take
+                        on and I'm good at.
+                    </p>
+                </div>
+
+                <ol class="divide-y divide-neutral-800 border-y border-neutral-800" data-aos="fade-left">
+                    <li class="flex gap-5 py-6">
+                        <span class="font-display brand-text w-8 shrink-0 text-lg font-bold">01</span>
+                        <div>
+                            <h3 class="text-lg font-semibold">Frontend builds</h3>
+                            <p class="mt-1.5 leading-relaxed text-gray-400">Turning a design or a rough idea into a
+                                working site with HTML, CSS, JavaScript, and Tailwind — the kind of work you're looking
+                                at right now.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-5 py-6">
+                        <span class="font-display brand-text w-8 shrink-0 text-lg font-bold">02</span>
+                        <div>
+                            <h3 class="text-lg font-semibold">Landing pages</h3>
+                            <p class="mt-1.5 leading-relaxed text-gray-400">Product or brand pages that load fast and
+                                don't get in the way of the thing you're trying to sell.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-5 py-6">
+                        <span class="font-display brand-text w-8 shrink-0 text-lg font-bold">03</span>
+                        <div>
+                            <h3 class="text-lg font-semibold">Forms that actually work</h3>
+                            <p class="mt-1.5 leading-relaxed text-gray-400">Contact forms, newsletter signups, anything
+                                that needs to submit somewhere and confirm it worked — like the ones on this page.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-5 py-6">
+                        <span class="font-display brand-text w-8 shrink-0 text-lg font-bold">04</span>
+                        <div>
+                            <h3 class="text-lg font-semibold">Cleanup &amp; speed passes</h3>
+                            <p class="mt-1.5 leading-relaxed text-gray-400">If a site feels sluggish or the code has
+                                gotten messy, I'll go through it and tighten it up.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- CERTIFICATES -->
+        <section id="certificates" class="scroll-mt-20 px-5 py-20 sm:px-8 sm:py-24 lg:px-16">
+            <div class="mx-auto max-w-6xl">
+                <div class="mb-12 text-center" data-aos="fade-up">
+                    <p class="text-sm font-semibold text-orange-400">Credentials</p>
+                    <h2 class="mt-2 text-3xl font-bold sm:text-4xl">Certificates</h2>
+                    <span class="brand-bg mx-auto mt-4 block h-1 w-16 rounded-full"></span>
+                </div>
+
+                <!-- Empty state: replace with real certificate cards when you have them.
+                     Template (uncomment, duplicate per certificate):
+                <article class="card p-6">
+                    <span class="rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-xs font-semibold text-orange-400">Category</span>
+                    <h3 class="mt-3 text-lg font-bold">Certificate title</h3>
+                    <p class="mt-2 text-sm text-gray-400">Issuer · Month Year</p>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block text-sm font-semibold text-orange-400 hover:underline">View certificate</a>
+                </article>
+                -->
+                <div class="card mx-auto max-w-xl p-10 text-center" data-aos="fade-up">
+                    <div
+                        class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500/10 text-orange-400">
+                        <i class="fas fa-award text-2xl" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">First certificates on the way</h3>
+                    <p class="mt-2 leading-relaxed text-gray-400">I'm working through a few courses right now. This
+                        section will list them, with a link to each credential, as soon as they're done.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="scroll-mt-20 px-5 py-20 sm:px-8 sm:py-24 lg:px-16">
+            <div class="mx-auto max-w-3xl">
+                <div class="mb-12 text-center" data-aos="fade-up">
+                    <p class="text-sm font-semibold text-orange-400">Got questions?</p>
+                    <h2 class="mt-2 text-3xl font-bold sm:text-4xl">Frequently asked questions</h2>
+                    <span class="brand-bg mx-auto mt-4 block h-1 w-16 rounded-full"></span>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="faq-item card px-6" data-aos="fade-up">
+                        <h3>
+                            <button type="button" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1"
+                                class="faq-btn flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold sm:text-lg">
+                                What technologies do you work with?
+                                <i class="fas fa-plus faq-icon shrink-0" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" class="faq-panel">
+                            <div>
+                                <p class="pb-5 leading-relaxed text-gray-400">Mostly HTML, CSS, JavaScript, and Tailwind
+                                    CSS. I'm currently learning React, so I'll be upfront if a project needs more than
+                                    I can deliver yet.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item card px-6" data-aos="fade-up">
+                        <h3>
+                            <button type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2"
+                                class="faq-btn flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold sm:text-lg">
+                                Can I hire you for freelance work?
+                                <i class="fas fa-plus faq-icon shrink-0" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" class="faq-panel">
+                            <div>
+                                <p class="pb-5 leading-relaxed text-gray-400">Yes, I'm open to new projects. Send a
+                                    message through the <a href="#contact"
+                                        class="text-orange-400 underline-offset-2 hover:underline">contact form</a> or
+                                    email me directly.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item card px-6" data-aos="fade-up">
+                        <h3>
+                            <button type="button" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3"
+                                class="faq-btn flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold sm:text-lg">
+                                Do you redesign existing websites?
+                                <i class="fas fa-plus faq-icon shrink-0" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" class="faq-panel">
+                            <div>
+                                <p class="pb-5 leading-relaxed text-gray-400">For small sites, yes — I can modernize the
+                                    layout, make it responsive, and clean up the code so it loads faster.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item card px-6" data-aos="fade-up">
+                        <h3>
+                            <button type="button" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4"
+                                class="faq-btn flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold sm:text-lg">
+                                Can you build a site from scratch?
+                                <i class="fas fa-plus faq-icon shrink-0" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" class="faq-panel">
+                            <div>
+                                <p class="pb-5 leading-relaxed text-gray-400">Yes — from an empty folder to a deployed
+                                    site. SoleForge is an example: designed, built, and live on Netlify.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item card px-6" data-aos="fade-up">
+                        <h3>
+                            <button type="button" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5"
+                                class="faq-btn flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold sm:text-lg">
+                                Where can I see your work?
+                                <i class="fas fa-plus faq-icon shrink-0" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" class="faq-panel">
+                            <div>
+                                <p class="pb-5 leading-relaxed text-gray-400">Check the <a href="#projects"
+                                        class="text-orange-400 underline-offset-2 hover:underline">projects
+                                        section</a> for live demos and GitHub links.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="scroll-mt-20 px-5 py-20 sm:px-8 sm:py-24 lg:px-16">
+            <div class="mx-auto grid max-w-5xl items-start gap-12 md:grid-cols-2">
+                <div data-aos="fade-right">
+                    <p class="text-sm font-semibold text-orange-400">Get in touch</p>
+                    <h2 class="mt-2 text-3xl font-bold sm:text-4xl">Let's talk</h2>
+                    <span class="brand-bg mt-4 block h-1 w-16 rounded-full"></span>
+                    <p class="mt-6 leading-relaxed text-gray-400">Got a project in mind? Send me a message and I'll get
+                        back to you.</p>
+
+                    <div class="mt-10">
+                        <h3 class="text-base font-semibold">Email</h3>
+                        <a href="mailto:contact.amitdevstudio@gmail.com"
+                            class="mt-2 inline-flex items-center gap-3 text-orange-400 hover:underline">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            contact.amitdevstudio@gmail.com
+                        </a>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="text-base font-semibold">Socials</h3>
+                        <div class="mt-3 flex gap-4">
+                            <a href="https://github.com/amitdevstudio" target="_blank" rel="noopener noreferrer"
+                                aria-label="GitHub" class="icon-btn"><i class="fab fa-github"
+                                    aria-hidden="true"></i></a>
+                            <!-- TODO: replace # with your real LinkedIn profile URL -->
+                            <a href="#" aria-label="LinkedIn" class="icon-btn"><i class="fab fa-linkedin-in"
+                                    aria-hidden="true"></i></a>
+                            <!-- TODO: replace # with your real Instagram profile URL -->
+                            <a href="#" aria-label="Instagram" class="icon-btn"><i class="fab fa-instagram"
+                                    aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <form action="https://formspree.io/f/mljrjllj" method="POST" id="contactForm" data-aos="fade-left"
+                    class="card space-y-4 p-6 sm:p-8">
+                    <div>
+                        <label for="contact-name" class="mb-1.5 block text-sm font-medium text-gray-300">Name</label>
+                        <input id="contact-name" type="text" name="name" required autocomplete="name" class="field">
+                    </div>
+                    <div>
+                        <label for="contact-email" class="mb-1.5 block text-sm font-medium text-gray-300">Email</label>
+                        <input id="contact-email" type="email" name="email" required autocomplete="email" class="field">
+                    </div>
+                    <div>
+                        <label for="contact-subject"
+                            class="mb-1.5 block text-sm font-medium text-gray-300">Subject</label>
+                        <input id="contact-subject" type="text" name="subject" class="field">
+                    </div>
+                    <div>
+                        <label for="contact-message"
+                            class="mb-1.5 block text-sm font-medium text-gray-300">Message</label>
+                        <textarea id="contact-message" name="message" rows="5" required
+                            class="field resize-none"></textarea>
+                    </div>
+                    <button type="submit" id="contactBtn" class="btn-brand w-full cursor-pointer px-4 py-3">Send
+                        message</button>
+                    <p id="contactMsg" role="status" class="hidden text-sm font-medium text-red-400"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Thank-you dialog -->
+    <dialog id="thankYou"
+        class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-neutral-800 bg-neutral-950 p-8 text-center text-white">
+        <div class="brand-bg mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full text-black">
+            <i class="fas fa-check text-xl" aria-hidden="true"></i>
         </div>
-        <div class="border-t border-white/10 py-8 text-center text-sm text-gray-400">&copy; 2025 - Present
-          <span class="font-bold text-white">AmitDevStudio</span>. All
-          rights reserved.
+        <h2 class="text-2xl font-bold">Thank you!</h2>
+        <p class="mb-6 mt-3 text-gray-400">Got it — thanks for reaching out. I read every message myself and usually
+            reply within a day or two.</p>
+        <button id="closeThankYou" type="button" class="btn-brand cursor-pointer px-6 py-2.5">Close</button>
+    </dialog>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-neutral-900 px-5 pt-14 sm:px-8 lg:px-16">
+        <div class="mx-auto max-w-6xl">
+            <div class="grid gap-10 pb-12 md:grid-cols-[1.4fr_1fr_1.2fr]">
+                <div>
+                    <a href="#home" class="font-display brand-text text-2xl font-extrabold">AmitDevStudio</a>
+                    <p class="mt-4 max-w-xs leading-relaxed text-gray-400">Front-end developer. I build things with
+                        HTML, CSS, JavaScript, and Tailwind, and I'm slowly teaching myself React.</p>
+                </div>
+
+                <nav aria-label="Footer">
+                    <h2 class="mb-4 text-base font-semibold">Menu</h2>
+                    <ul class="grid grid-cols-2 gap-x-6 gap-y-3 text-gray-400">
+                        <li><a href="#about" class="hover:text-white hover:underline">About</a></li>
+                        <li><a href="#skills" class="hover:text-white hover:underline">Tech stack</a></li>
+                        <li><a href="#projects" class="hover:text-white hover:underline">Projects</a></li>
+                        <li><a href="#services" class="hover:text-white hover:underline">Services</a></li>
+                        <li><a href="#faq" class="hover:text-white hover:underline">FAQ</a></li>
+                        <li><a href="#contact" class="hover:text-white hover:underline">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h2 class="mb-2 text-base font-semibold">Newsletter</h2>
+                    <p class="mb-4 text-gray-400">Get an email when I ship something new.</p>
+                    <form action="https://formspree.io/f/mzepevvg" method="POST" id="newsletterForm" class="flex gap-2">
+                        <label for="newsletter-email" class="sr-only">Email</label>
+                        <input id="newsletter-email" type="email" name="email" placeholder="you@example.com" required
+                            autocomplete="email" class="field min-w-0 flex-1">
+                        <button type="submit" id="newsletterBtn"
+                            class="btn-brand cursor-pointer px-5 py-2">Send</button>
+                    </form>
+                    <p id="newsletterMsg" role="status" class="mt-2 hidden text-sm font-medium"></p>
+                </div>
+            </div>
+
+            <div class="border-t border-neutral-900 py-6 text-center text-sm text-gray-400">
+                &copy; 2025 – Present <span class="font-semibold text-white">AmitDevStudio</span>. All rights reserved.
+            </div>
         </div>
-      </div>
-    </div>
-  </footer>
-  <script>
-    AOS.init({ once: false });
-    const menuToggle = document.getElementById("menu-toggle");
-    const menuClose = document.getElementById("menu-close");
-    const mobileMenu = document.getElementById("mobile-menu");
-    const overlay = document.getElementById("overlay");
-    const mobileLinks = mobileMenu.querySelectorAll("a");
+    </footer>
 
-    // Open menu
-    menuToggle.addEventListener("click", () => {
-      mobileMenu.classList.remove("-translate-x-full");
-      overlay.classList.remove("hidden");
-      menuToggle.setAttribute("aria-expanded", "true");
-    });
+    <script>
+        AOS.init({ once: false });
 
-    // Close menu
-    const closeMenu = () => {
-      mobileMenu.classList.add("-translate-x-full");
-      overlay.classList.add("hidden");
-      menuToggle.setAttribute("aria-expanded", "false");
-    };
+        /* ---------- Mobile menu ---------- */
+        const menuToggle = document.getElementById("menuToggle");
+        const mainNav = document.getElementById("mainNav");
+        const menuIcon = document.getElementById("menuIcon");
 
-    menuClose.addEventListener("click", closeMenu);
-    overlay.addEventListener("click", closeMenu);
-
-    // Close when a mobile link is clicked
-    mobileLinks.forEach(link => {
-      link.addEventListener("click", closeMenu);
-    });
-    document.addEventListener('DOMContentLoaded', () => {
-      const accordionItems = document.querySelectorAll('.accordion-item');
-
-      // Prevent focusable descendants (e.g. links) inside a collapsed,
-      // aria-hidden panel from being reachable via keyboard/AT.
-      const setContentHidden = (content, hidden) => {
-        if (hidden) {
-          content.setAttribute('aria-hidden', 'true');
-        } else {
-          content.removeAttribute('aria-hidden');
+        function setMenu(open) {
+            mainNav.classList.toggle("hidden", !open);
+            menuToggle.setAttribute("aria-expanded", String(open));
+            menuIcon.className = open ? "fas fa-xmark" : "fas fa-bars";
         }
-        content.querySelectorAll('a, button, input, textarea, select, [tabindex]').forEach(el => {
-          if (hidden) {
-            if (el.getAttribute('tabindex') !== '-1') {
-              el.dataset.prevTabindex = el.getAttribute('tabindex') || '';
-            }
-            el.setAttribute('tabindex', '-1');
-          } else if (el.dataset.prevTabindex !== undefined) {
-            if (el.dataset.prevTabindex === '') {
-              el.removeAttribute('tabindex');
-            } else {
-              el.setAttribute('tabindex', el.dataset.prevTabindex);
-            }
-            delete el.dataset.prevTabindex;
-          }
-        });
-      };
 
-      accordionItems.forEach(item => {
-        const header = item.querySelector('.accordion-header');
-        const content = item.querySelector('.accordion-content');
+        menuToggle.addEventListener("click", () => setMenu(mainNav.classList.contains("hidden")));
+        mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
+        document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+        window.addEventListener("resize", () => { if (window.innerWidth >= 1024) setMenu(false); });
 
-        header.addEventListener('click', () => {
-          const isActive = header.classList.contains('active');
+        /* ---------- Active link on scroll ---------- */
+        const navLinks = document.querySelectorAll(".nav-link");
+        const sections = document.querySelectorAll("#home, #about, #skills, #projects, #services, #certificates, #faq");
 
-          // Close other open items
-          accordionItems.forEach(otherItem => {
-            const otherHeader = otherItem.querySelector('.accordion-header');
-            const otherContent = otherItem.querySelector('.accordion-content');
-            if (otherHeader !== header && otherHeader.classList.contains('active')) {
-              otherHeader.classList.remove('active');
-              otherHeader.setAttribute('aria-expanded', 'false');
-              otherContent.style.maxHeight = '0';
-              setContentHidden(otherContent, true);
-            }
-          });
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach(link => link.classList.remove("active"));
+                const activeLink = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+                if (activeLink) activeLink.classList.add("active");
+            });
+        }, { threshold: 0.3 });
 
-          if (isActive) {
-            header.classList.remove('active');
-            header.setAttribute('aria-expanded', 'false');
-            content.style.maxHeight = '0';
-            setContentHidden(content, true);
-          } else {
-            header.classList.add('active');
-            header.setAttribute('aria-expanded', 'true');
-            content.style.maxHeight = content.scrollHeight + 'px';
-            setContentHidden(content, false);
-          }
-        });
+        sections.forEach(section => observer.observe(section));
 
-        // Accessibility
-        setContentHidden(content, true);
-        header.setAttribute('aria-expanded', 'false');
-        header.setAttribute('id', `accordion-header-${item.dataset.aosDelay}`);
-        content.setAttribute('aria-labelledby', `accordion-header-${item.dataset.aosDelay}`);
-      });
-    });
-  </script>
-  <script>
-    const form = document.getElementById('contactForm');
-    const thankYouModal = document.getElementById('thankYouModal');
-    const thankYouOverlay = document.getElementById('thankYouOverlay');
-    const closeThankYou = document.getElementById('closeThankYou');
+        /* ---------- FAQ accordion (closed panels are inert: not focusable, hidden from AT) ---------- */
+        const faqButtons = document.querySelectorAll(".faq-btn");
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const formData = new FormData(form);
-
-      try {
-        const response = await fetch(form.action, {
-          method: 'POST',
-          body: formData,
-          headers: { 'Accept': 'application/json' },
-        });
-
-        if (response.ok) {
-          // ✅ Show modal
-          thankYouModal.classList.remove('hidden');
-          thankYouOverlay.classList.remove('hidden');
-          form.reset();
-        } else {
-          alert('Something went wrong. Please try again.');
+        function setFaq(btn, open) {
+            const panel = document.getElementById(btn.getAttribute("aria-controls"));
+            btn.setAttribute("aria-expanded", String(open));
+            panel.classList.toggle("open", open);
+            panel.inert = !open;
         }
-      } catch (error) {
-        alert('Something went wrong. Please try again.');
-      }
-    });
 
-    closeThankYou.addEventListener('click', () => {
-      thankYouModal.classList.add('hidden');
-      thankYouOverlay.classList.add('hidden');
-    });
-
-    thankYouOverlay.addEventListener('click', () => {
-      thankYouModal.classList.add('hidden');
-      thankYouOverlay.classList.add('hidden');
-    });
-  </script>
-  <script>
-    const newsletterForm = document.getElementById('newsletterForm');
-    const newsletterMsg = document.getElementById('newsletterMsg');
-    const newsletterBtn = document.getElementById('newsletterBtn');
-
-    newsletterForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const formData = new FormData(newsletterForm);
-      newsletterBtn.disabled = true;
-      newsletterBtn.textContent = 'Sending...';
-
-      try {
-        const response = await fetch(newsletterForm.action, {
-          method: 'POST',
-          body: formData,
-          headers: { 'Accept': 'application/json' },
+        faqButtons.forEach(btn => {
+            setFaq(btn, false);
+            btn.addEventListener("click", () => {
+                const willOpen = btn.getAttribute("aria-expanded") !== "true";
+                faqButtons.forEach(other => setFaq(other, false));
+                if (willOpen) setFaq(btn, true);
+            });
         });
 
-        if (response.ok) {
-          newsletterMsg.textContent = 'Thanks for subscribing!';
-          newsletterMsg.classList.remove('hidden', 'text-red-950', 'font-semibold');
-          newsletterMsg.classList.add('text-[#14161C]');
-          newsletterForm.reset();
-        } else {
-          newsletterMsg.textContent = 'Something went wrong. Please try again.';
-          newsletterMsg.classList.remove('hidden', 'text-[#14161C]');
-          newsletterMsg.classList.add('text-red-950', 'font-semibold');
-        }
-      } catch (error) {
-        newsletterMsg.textContent = 'Something went wrong. Please try again.';
-        newsletterMsg.classList.remove('hidden', 'text-[#14161C]');
-        newsletterMsg.classList.add('text-red-950', 'font-semibold');
-      } finally {
-        newsletterBtn.disabled = false;
-        newsletterBtn.textContent = 'Send';
-      }
-    });
-  </script>
+        /* ---------- Contact form ---------- */
+        const contactForm = document.getElementById("contactForm");
+        const contactBtn = document.getElementById("contactBtn");
+        const contactMsg = document.getElementById("contactMsg");
+        const thankYou = document.getElementById("thankYou");
 
-  <script>
-    const tabs = document.querySelectorAll('.tab-btn');
-    const cards = document.querySelectorAll('.skill-card');
-    const emptyState = document.getElementById('empty-state');
-
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-
-        const filter = tab.dataset.filter;
-        let visibleCount = 0;
-
-        cards.forEach(card => {
-          const match = filter === 'all' || card.dataset.category === filter;
-          card.classList.toggle('is-hidden', !match);
-          if (match) visibleCount++;
+        contactForm.addEventListener("submit", async e => {
+            e.preventDefault();
+            contactBtn.disabled = true;
+            contactBtn.textContent = "Sending...";
+            contactMsg.classList.add("hidden");
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: "POST",
+                    body: new FormData(contactForm),
+                    headers: { Accept: "application/json" }
+                });
+                if (response.ok) {
+                    contactForm.reset();
+                    thankYou.showModal();
+                } else {
+                    throw new Error("Request failed");
+                }
+            } catch (err) {
+                contactMsg.textContent = "Something went wrong. Please try again, or email me directly.";
+                contactMsg.classList.remove("hidden");
+            } finally {
+                contactBtn.disabled = false;
+                contactBtn.textContent = "Send message";
+            }
         });
 
-        emptyState.classList.toggle('hidden', visibleCount > 0);
-      });
-    });
-  </script>
+        document.getElementById("closeThankYou").addEventListener("click", () => thankYou.close());
+        thankYou.addEventListener("click", e => { if (e.target === thankYou) thankYou.close(); });
 
-  <script>
-    // Global console branding
-    console.log(
-      "%c🚀 AmitDevStudio",
-      "color:#ec4899;font-size:20px;font-weight:800;"
-    );
+        /* ---------- Newsletter form ---------- */
+        const newsletterForm = document.getElementById("newsletterForm");
+        const newsletterMsg = document.getElementById("newsletterMsg");
+        const newsletterBtn = document.getElementById("newsletterBtn");
 
-    console.log(
-      "%c✓ Portfolio initialized successfully\n✓ All systems are ready",
-      "color:#22c55e;font-size:13px;font-weight:600;"
-    );
-
-    console.log(
-      "%cThanks for checking the console 👀",
-      "color:#a855f7;font-size:12px;"
-    );
-  </script>
-
+        newsletterForm.addEventListener("submit", async e => {
+            e.preventDefault();
+            newsletterBtn.disabled = true;
+            newsletterBtn.textContent = "Sending...";
+            try {
+                const response = await fetch(newsletterForm.action, {
+                    method: "POST",
+                    body: new FormData(newsletterForm),
+                    headers: { Accept: "application/json" }
+                });
+                if (!response.ok) throw new Error("Request failed");
+                newsletterMsg.textContent = "Thanks for subscribing!";
+                newsletterMsg.className = "mt-2 text-sm font-medium text-emerald-400";
+                newsletterForm.reset();
+            } catch (err) {
+                newsletterMsg.textContent = "Something went wrong. Please try again.";
+                newsletterMsg.className = "mt-2 text-sm font-medium text-red-400";
+            } finally {
+                newsletterBtn.disabled = false;
+                newsletterBtn.textContent = "Send";
+            }
+        });
+    </script>
 </body>
 
 </html>
